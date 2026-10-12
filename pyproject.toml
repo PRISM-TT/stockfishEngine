@@ -1,0 +1,23 @@
+[project]
+name = "triad-stockfish-api"
+version = "0.1.0"
+description = "Personal Stockfish practice for Triad Tactics"
+requires-python = ">=3.11"
+dependencies = ["fastapi==0.115.12", "uvicorn==0.34.2", "chess==1.11.2"]
+[project.optional-dependencies]
+dev = ["pytest==8.3.5", "httpx==0.28.1", "ruff==0.11.11"]
+[project.scripts]
+stockfish-api = "stockfish_api.cli:main"
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+[tool.ruff]
+line-length = 100
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["E501"]
